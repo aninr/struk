@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generator Struk Transport Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f7;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1e88e5;
+      box-shadow: 0 0 0 1px rgba(30,136,229,0.2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    .btn-primary {
+      background: #1e88e5;
+      color: white;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid #ccc;
+      color: #333;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Receipt preview */
+    .receipt-wrapper {
+      background: #f7f8fc;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .receipt {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px dashed #ccc;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge-provider {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+    }
+
+    .receipt-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .receipt-section {
+      margin: 10px 0;
+      padding-top: 8px;
+      border-top: 1px dashed #e0e0e0;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .row span:first-child {
+      color: #666;
+    }
+
+    .total-row {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .small-muted {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .highlight {
+      font-weight: 600;
+    }
+
+    .route {
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .route span {
+      display: block;
+    }
+
+    .dot-divider {
+      margin: 8px 0;
+      text-align: center;
+      letter-spacing: 0.3em;
+      font-size: 0.7rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- FORM -->
+    <div>
+      <h1>Generator Struk Transport Online</h1>
+      <p class="subtitle">
+        Untuk keperluan dokumentasi/pencatatan pribadi. Bukan struk resmi Grab/Gojek.
+      </p>
+
+      <label for="provider">Layanan</label>
+      <select id="provider">
+        <option value="Transport Online">Transport Online</option>
+        <option value="Grab">Grab (Custom)</option>
+        <option value="Gojek">Gojek (Custom)</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+
+      <div class="grid-2">
+        <div>
+          <label for="orderId">ID Pesanan</label>
+          <input id="orderId" placeholder="CT-1234-5678" />
+        </div>
+        <div>
+          <label for="dateTime">Tanggal & Waktu</label>
+          <input id="dateTime" type="datetime-local" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="customerName">Nama Penumpang</label>
+          <input id="customerName" placeholder="Nama kamu" />
+        </div>
+        <div>
+          <label for="driverName">Nama Driver</label>
+          <input id="driverName" placeholder="Nama driver" />
+        </div>
+      </div>
+
+      <label for="pickup">Lokasi Jemput</label>
+      <input id="pickup" placeholder="Contoh: Jl. Mawar No. 1" />
+
+      <label for="dropoff">Lokasi Antar</label>
+      <input id="dropoff" placeholder="Contoh: Mall Bintaro Plaza" />
+
+      <div class="grid-2">
+        <div>
+          <label for="distance">Jarak (km)</label>
+          <input id="distance" type="number" step="0.1" placeholder="contoh: 7.5" />
+        </div>
+        <div>
+          <label for="paymentMethod">Metode Pembayaran</label>
+          <input id="paymentMethod" placeholder="Cash / Gopay / OVO / dsb." />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="baseFare">Tarif Dasar (Rp)</label>
+          <input id="baseFare" type="number" placeholder="contoh: 8000" />
+        </div>
+        <div>
+          <label for="distanceFare">Tarif Jarak (Rp)</label>
+          <input id="distanceFare" type="number" placeholder="contoh: 15000" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="otherFee">Biaya Lain (Rp)</label>
+          <input id="otherFee" type="number" placeholder="contoh: 2000" />
+        </div>
+        <div>
+          <label for="discount">Diskon (Rp)</label>
+          <input id="discount" type="number" placeholder="contoh: 3000" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="generateBtn">Generate Struk</button>
+      <button class="btn btn-outline" id="printBtn">Print / Save PDF</button>
+    </div>
+
+    <!-- RECEIPT PREVIEW -->
+    <div class="receipt-wrapper">
+      <div class="receipt" id="receipt">
+        <div class="receipt-header">
+          <div class="badge-provider" id="rProvider">TRANSPORT ONLINE</div>
+          <div class="receipt-title">
+            <div id="rOrderId">ID: -</div>
+            <div id="rDateTime" style="font-size:0.75rem;color:#777;">-</div>
+          </div>
+        </div>
+
+        <div class="receipt-section">
+          <div class="row">
+            <span>Penumpang</span>
+            <span id="rCustomerName" class="highlight">-</span>
+          </div>
+          <div class="row">
+            <span>Driver</span>
+            <span id="rDriverName">-</span>
+          </div>
+          <div class="row">
+            <span>Metode Bayar</span>
+            <span id="rPaymentMethod">-</span>
+          </div>
+        </div>
+
+        <div class="receipt-section">
+          <div class="route">
+            <span id="rPickup">Jemput: -</span>
+            <span id="rDropoff">Antar: -</span>
+            <span id="rDistance">Jarak: - km</span>
+          </div>
+        </div>
+
+        <div class="receipt-section">
+          <div class="row">
+            <span>Tarif dasar</span>
+            <span id="rBaseFare">Rp0</span>
+          </div>
+          <div class="row">
+            <span>Tarif jarak</span>
+            <span id="rDistanceFare">Rp0</span>
+          </div>
+          <div class="row">
+            <span>Biaya lain</span>
+            <span id="rOtherFee">Rp0</span>
+          </div>
+          <div class="row">
+            <span>Diskon</span>
+            <span id="rDiscount">- Rp0</span>
+          </div>
+          <div class="dot-divider">················</div>
+          <div class="row total-row">
+            <span>Total dibayar</span>
+            <span id="rTotal">Rp0</span>
+          </div>
+        </div>
+
+        <p class="small-muted">
+          Ini adalah struk contoh untuk pencatatan pribadi, bukan bukti pembayaran resmi
+          dari operator transportasi online mana pun.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function formatRupiah(value) {
+      const number = isNaN(value) || value === null ? 0 : Number(value);
+      return "Rp" + number.toLocaleString("id-ID");
+    }
+
+    function formatDateTime(dtString) {
+      if (!dtString) return "-";
+      const d = new Date(dtString);
+      if (isNaN(d.getTime())) return "-";
+
+      const optionsTanggal = { day: "2-digit", month: "2-digit", year: "numeric" };
+      const optionsWaktu = { hour: "2-digit", minute: "2-digit" };
+
+      const tgl = d.toLocaleDateString("id-ID", optionsTanggal);
+      const wkt = d.toLocaleTimeString("id-ID", optionsWaktu);
+      return tgl + " • " + wkt;
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", function() {
+      const provider = document.getElementById("provider").value || "Transport Online";
+      const orderId = document.getElementById("orderId").value || "-";
+      const dateTime = document.getElementById("dateTime").value;
+
+      const customerName = document.getElementById("customerName").value || "-";
+      const driverName = document.getElementById("driverName").value || "-";
+      const pickup = document.getElementById("pickup").value || "-";
+      const dropoff = document.getElementById("dropoff").value || "-";
+      const distance = document.getElementById("distance").value || "";
+      const paymentMethod = document.getElementById("paymentMethod").value || "-";
+
+      const baseFare = parseFloat(document.getElementById("baseFare").value) || 0;
+      const distanceFare = parseFloat(document.getElementById("distanceFare").value) || 0;
+      const otherFee = parseFloat(document.getElementById("otherFee").value) || 0;
+      const discount = parseFloat(document.getElementById("discount").value) || 0;
+
+      const total = baseFare + distanceFare + otherFee - discount;
+
+      // Update preview
+      document.getElementById("rProvider").textContent = provider.toUpperCase();
+      document.getElementById("rOrderId").textContent = "ID: " + orderId;
+      document.getElementById("rDateTime").textContent = formatDateTime(dateTime);
+
+      document.getElementById("rCustomerName").textContent = customerName;
+      document.getElementById("rDriverName").textContent = driverName;
+      document.getElementById("rPaymentMethod").textContent = paymentMethod;
+
+      document.getElementById("rPickup").textContent = "Jemput: " + pickup;
+      document.getElementById("rDropoff").textContent = "Antar: " + dropoff;
+      document.getElementById("rDistance").textContent = "Jarak: " + (distance || "-") + " km";
+
+      document.getElementById("rBaseFare").textContent = formatRupiah(baseFare);
+      document.getElementById("rDistanceFare").textContent = formatRupiah(distanceFare);
+      document.getElementById("rOtherFee").textContent = formatRupiah(otherFee);
+      document.getElementById("rDiscount").textContent = "- " + formatRupiah(discount);
+      document.getElementById("rTotal").textContent = formatRupiah(total < 0 ? 0 : total);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", function() {
+      window.print();
+    });
+  </script>
+</body>
+</html>
