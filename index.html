@@ -196,9 +196,9 @@
   <div class="container">
     <!-- FORM -->
     <div>
-      <h1>Generator Struk Transport Online</h1>
+      <h1>Ringkasan Perjalanan Transport Online</h1>
       <p class="subtitle">
-        Untuk keperluan dokumentasi/pencatatan pribadi. Bukan struk resmi Grab/Gojek.
+        Catatan perjalanan pribadi. Bukan bukti pembayaran resmi operator
       </p>
 
       <label for="provider">Layanan</label>
@@ -268,6 +268,11 @@
           <label for="discount">Diskon (Rp)</label>
           <input id="discount" type="number" placeholder="contoh: 3000" />
         </div>
+      </div>
+
+      <div class="row total-row" style="margin-bottom:8px;">
+  <span>Total</span>
+  <span id="rTotalBig" style="font-size:1.4rem;">Rp0</span>
       </div>
 
       <button class="btn btn-primary" id="generateBtn">Generate Struk</button>
@@ -396,6 +401,8 @@
       document.getElementById("rOtherFee").textContent = formatRupiah(otherFee);
       document.getElementById("rDiscount").textContent = "- " + formatRupiah(discount);
       document.getElementById("rTotal").textContent = formatRupiah(total < 0 ? 0 : total);
+      document.getElementById("rTotalBig").textContent = formatRupiah(total < 0 ? 0 : total);
+      ;
     });
 
     document.getElementById("printBtn").addEventListener("click", function() {
